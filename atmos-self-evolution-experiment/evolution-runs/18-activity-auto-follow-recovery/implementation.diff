@@ -1,0 +1,38 @@
+--- a/web/app.js
++++ b/web/app.js
+@@ -161,16 +161,7 @@
+   const entries = document.createElement("div");
+   entries.className = "activity-entries";
+   feed.append(summary, entries);
+-  feed.followLatest = true;
+-  entries.addEventListener("scroll", () => {
+-    feed.followLatest = isActivityAtBottom(entries);
+-  });
+-  feed.addEventListener("toggle", () => {
+-    if (feed.open) scrollActivityToBottom(feed);
+-  });
+-  element.append(progress, feed);
+-  messagesElement.append(element);
+-  return {
++  const activity = {
+     element,
+     feed,
+     summary,
+@@ -179,7 +170,17 @@
+     progressEntries,
+     progressStatus,
+     runs: new Map(),
++    followLatest: true,
+   };
++  entries.addEventListener("scroll", () => {
++    activity.followLatest = isActivityAtBottom(entries);
++  });
++  feed.addEventListener("toggle", () => {
++    if (feed.open) scrollActivityToBottom(activity);
++  });
++  element.append(progress, feed);
++  messagesElement.append(element);
++  return activity;
+ }
+ 
+ function addActivityCard(feed, title, initial = "") {

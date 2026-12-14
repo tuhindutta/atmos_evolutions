@@ -1,0 +1,11 @@
+--- a/web/styles.css
++++ b/web/styles.css
+@@ -653,7 +653,7 @@
+ 
+ .activity-entries {
+   display: grid;
+-  max-height: min(260px, 35vh);
++  max-height: min(400px, 50vh);
+   gap: 7px;
+   overflow-y: auto;
+   overscroll-behavior: contain;

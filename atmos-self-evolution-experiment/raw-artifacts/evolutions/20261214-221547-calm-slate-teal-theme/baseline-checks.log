@@ -1,0 +1,2 @@
+PASS node --check web/app.js
+PASS git diff --check (initial tree)

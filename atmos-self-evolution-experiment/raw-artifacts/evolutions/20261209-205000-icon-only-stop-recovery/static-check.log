@@ -1,0 +1,3 @@
+PASS: stop button markup contains only the accessible-hidden glyph
+PASS: runtime states use accessible labels without visible state text
+PASS: compact dimensions and idle hidden state are defined

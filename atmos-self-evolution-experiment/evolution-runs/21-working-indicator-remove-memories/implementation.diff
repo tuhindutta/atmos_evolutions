@@ -1,0 +1,124 @@
+--- a/web/index.html
++++ b/web/index.html
+@@ -5,7 +5,7 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+     <meta name="theme-color" content="#12181c">
+     <title>Atmos Agent</title>
+-    <link rel="stylesheet" href="/static/styles.css?v=20261214-wider-chat">
++    <link rel="stylesheet" href="/static/styles.css?v=20261214-wider-chat-working-status">
+   </head>
+   <body>
+     <div class="app-shell">
+@@ -44,7 +44,10 @@
+           </div>
+           <div id="active-thread-label" class="active-thread-label">New conversation</div>
+           <div class="topbar-actions">
+-            <button id="manage-memories" class="memory-button" type="button">Memories</button>
++            <div id="working-indicator" class="working-indicator" role="status" aria-live="polite" hidden>
++              <span class="working-spinner" aria-hidden="true"></span>
++              <span>Working</span>
++            </div>
+             <button id="clear-thread" class="clear-thread" type="button">Clear</button>
+             <div class="model-badge"><span aria-hidden="true">✦</span> AI Agent</div>
+           </div>
+@@ -117,6 +120,6 @@
+       <p id="memory-status" class="memory-status" aria-live="polite"></p>
+       <div id="memory-list" class="memory-list"></div>
+     </dialog>
+-    <script src="/static/app.js?v=20261214-activity-feed-scroll" defer></script>
++    <script src="/static/app.js?v=20261214-working-status" defer></script>
+   </body>
+ </html>
+--- a/web/app.js
++++ b/web/app.js
+@@ -11,8 +11,8 @@
+ const clearThreadButton = document.querySelector("#clear-thread");
+ const voiceButton = document.querySelector("#voice-button");
+ const inputHint = document.querySelector("#input-hint");
++const workingIndicator = document.querySelector("#working-indicator");
+ const newChatButton = document.querySelector("#new-chat");
+-const manageMemoriesButton = document.querySelector("#manage-memories");
+ const memoryDialog = document.querySelector("#memory-dialog");
+ const memorySearch = document.querySelector("#memory-search");
+ const memoryForm = document.querySelector("#memory-add-form");
+@@ -461,6 +461,7 @@
+ 
+ function setChatBusy(isBusy, stopping = false) {
+   busy = isBusy;
++  workingIndicator.hidden = !isBusy;
+   sendButton.disabled = isBusy;
+   messageInput.disabled = isBusy;
+   stopButton.hidden = !isBusy;
+@@ -737,11 +738,6 @@
+   );
+ });
+ 
+-manageMemoriesButton.addEventListener("click", () => {
+-  memoryDialog.showModal();
+-  loadMemories();
+-});
+-
+ document.querySelector("#close-memories").addEventListener("click", () => {
+   memoryDialog.close();
+ });
+--- a/web/styles.css
++++ b/web/styles.css
+@@ -263,19 +263,26 @@
+   gap: 12px;
+ }
+ 
+-.memory-button {
+-  padding: 6px 9px;
+-  border: 1px solid #394345;
+-  border-radius: 7px;
+-  background: #1d2629;
+-  color: #c4dad4;
+-  cursor: pointer;
++.working-indicator[hidden] {
++  display: none;
++}
++
++.working-indicator {
++  display: inline-flex;
++  align-items: center;
++  gap: 7px;
++  color: #a9c4bd;
+   font-size: 11px;
++  white-space: nowrap;
+ }
+ 
+-.memory-button:hover {
+-  border-color: #547f76;
+-  background: #293638;
++.working-spinner {
++  width: 13px;
++  height: 13px;
++  border: 1.5px solid #435b55;
++  border-top-color: var(--accent);
++  border-radius: 50%;
++  animation: working-spin .8s linear infinite;
+ }
+ 
+ .clear-thread {
+@@ -1070,11 +1077,21 @@
+   50% { box-shadow: 0 0 0 4px #e8798a26; }
+ }
+ 
++@keyframes working-spin {
++  to { transform: rotate(360deg); }
++}
++
+ @keyframes pulse {
+   0%, 60%, 100% { opacity: .35; transform: translateY(0); }
+   30% { opacity: 1; transform: translateY(-3px); }
+ }
+ 
++@media (prefers-reduced-motion: reduce) {
++  .working-spinner {
++    animation: none;
++  }
++}
++
+ @media (max-width: 700px) {
+   .sidebar {
+     display: none;

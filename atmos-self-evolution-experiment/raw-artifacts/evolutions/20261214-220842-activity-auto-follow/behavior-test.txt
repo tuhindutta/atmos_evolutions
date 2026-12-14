@@ -1,0 +1,16 @@
+/home/tkdutta/Desktop/atmos/.atmos/evolutions/20261214-220842-activity-auto-follow/behavior_test.cjs:35
+if (feed.entries.scrollTop !== 100) throw new Error(`Expected to follow bottom at 100, got ${feed.entries.scrollTop}`);
+                                    ^
+
+Error: Expected to follow bottom at 100, got 0
+    at Object.<anonymous> (/home/tkdutta/Desktop/atmos/.atmos/evolutions/20261214-220842-activity-auto-follow/behavior_test.cjs:35:43)
+    at Module._compile (node:internal/modules/cjs/loader:1761:14)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.13.0

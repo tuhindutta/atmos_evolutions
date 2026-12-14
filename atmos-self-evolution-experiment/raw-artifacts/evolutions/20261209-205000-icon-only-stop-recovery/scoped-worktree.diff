@@ -1,0 +1,88 @@
+diff --git a/web/app.js b/web/app.js
+index 7eed3de..ff47056 100644
+--- a/web/app.js
++++ b/web/app.js
+@@ -384,27 +384,34 @@ function setChatBusy(isBusy, stopping = false) {
+   messageInput.disabled = isBusy;
+   stopButton.hidden = !isBusy;
+   stopButton.disabled = stopping;
+-  stopButton.innerHTML = stopping
+-    ? "Stopping…"
+-    : '<span aria-hidden="true">■</span> Stop';
++  stopButton.innerHTML = '<span aria-hidden="true">■</span>';
++  stopButton.setAttribute(
++    "aria-label",
++    stopping ? "Stopping current response" : "Stop current response",
++  );
++  stopButton.title = stopping ? "Stopping current response" : "Stop current response";
+   clearThreadButton.disabled = isBusy && activeThread === activeRequestThread;
+ }
+ 
+ stopButton.addEventListener("click", async () => {
+   if (!activeRequestId || stopButton.disabled) return;
+   stopButton.disabled = true;
+-  stopButton.textContent = "Stopping…";
++  stopButton.setAttribute("aria-label", "Stopping current response");
++  stopButton.title = "Stopping current response";
+   try {
+     const result = await request(
+       `/api/chat/${encodeURIComponent(activeRequestId)}/cancel`,
+       { method: "POST", body: "{}" },
+     );
+     if (result.status === "finished" || result.status === "not_active") {
+-      stopButton.textContent = "Finishing…";
++      stopButton.setAttribute("aria-label", "Finishing current response");
++      stopButton.title = "Finishing current response";
+     }
+   } catch (error) {
+     stopButton.disabled = false;
+-    stopButton.innerHTML = '<span aria-hidden="true">■</span> Stop';
++    stopButton.innerHTML = '<span aria-hidden="true">■</span>';
++    stopButton.setAttribute("aria-label", "Stop current response");
++    stopButton.title = "Stop current response";
+     inputHint.textContent = `Could not stop the response: ${error.message}`;
+   }
+ });
+diff --git a/web/index.html b/web/index.html
+index 2b1af3b..655425d 100644
+--- a/web/index.html
++++ b/web/index.html
+@@ -83,8 +83,8 @@
+                     <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-4 0h8"></path>
+                   </svg>
+                 </button>
+-                <button id="stop-button" class="stop-button" type="button" aria-label="Stop current response" hidden>
+-                  <span aria-hidden="true">■</span> Stop
++                <button id="stop-button" class="stop-button" type="button" aria-label="Stop current response" title="Stop current response" hidden>
++                  <span aria-hidden="true">■</span>
+                 </button>
+                 <button id="send-button" class="send-button" type="submit" aria-label="Send message">
+                   <svg viewBox="0 0 24 24" aria-hidden="true">
+diff --git a/web/styles.css b/web/styles.css
+index 1e40d07..43e25b4 100644
+--- a/web/styles.css
++++ b/web/styles.css
+@@ -736,18 +736,17 @@ button {
+ }
+ 
+ .stop-button {
+-  display: inline-flex;
++  display: grid;
++  width: 33px;
+   height: 33px;
+-  align-items: center;
+-  gap: 6px;
+-  padding: 0 11px;
++  padding: 0;
++  place-items: center;
+   border: 1px solid #a74f5e;
+   border-radius: 10px;
+   background: #3b202a;
+   color: #ffabb5;
+   cursor: pointer;
+-  font-size: 11px;
+-  font-weight: 650;
++  font-size: 13px;
+   transition: background .15s, border-color .15s, opacity .15s;
+ }
+ 

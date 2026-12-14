@@ -1,0 +1,81 @@
+--- .atmos/evolutions/20261214-220842-activity-auto-follow/baseline/web/app.js	2026-12-14 22:08:42.756355481 +0530
++++ web/app.js	2026-12-14 22:09:07.334692093 +0530
+@@ -35,6 +35,7 @@
+ let transcribing = false;
+ let recordingFailed = false;
+ let voiceStatusHint = "";
++const ACTIVITY_BOTTOM_THRESHOLD = 24;
+ const voiceSupported = Boolean(
+   navigator.mediaDevices?.getUserMedia && window.MediaRecorder,
+ );
+@@ -115,6 +116,16 @@
+   return JSON.stringify(value, null, 2) ?? "";
+ }
+ 
++function isActivityAtBottom(entries) {
++  return entries.scrollHeight - entries.scrollTop - entries.clientHeight <= ACTIVITY_BOTTOM_THRESHOLD;
++}
++
++function scrollActivityToBottom(feed) {
++  if (feed.followLatest) {
++    feed.entries.scrollTop = feed.entries.scrollHeight;
++  }
++}
++
+ function createActivityFeed() {
+   const element = document.createElement("div");
+   element.className = "agent-activity";
+@@ -150,6 +161,13 @@
+   const entries = document.createElement("div");
+   entries.className = "activity-entries";
+   feed.append(summary, entries);
++  feed.followLatest = true;
++  entries.addEventListener("scroll", () => {
++    feed.followLatest = isActivityAtBottom(entries);
++  });
++  feed.addEventListener("toggle", () => {
++    if (feed.open) scrollActivityToBottom(feed);
++  });
+   element.append(progress, feed);
+   messagesElement.append(element);
+   return {
+@@ -178,6 +196,7 @@
+   feed.feed.hidden = false;
+   const count = feed.entries.children.length;
+   feed.summary.textContent = `Agent activity · ${count} ${count === 1 ? "event" : "events"}`;
++  scrollActivityToBottom(feed);
+   return { card, body };
+ }
+ 
+@@ -193,6 +212,7 @@
+     if (existing) {
+       existing.content += event.content;
+       existing.body.textContent = existing.content;
++      scrollActivityToBottom(feed);
+     }
+     return;
+   }
+@@ -208,6 +228,7 @@
+     } else {
+       entry.body.textContent = `${content}${calls}` || "(empty AI message)";
+     }
++    scrollActivityToBottom(feed);
+     return;
+   }
+   if (event.type === "tool_start") {
+@@ -219,6 +240,7 @@
+     const entry = existing || addActivityCard(feed, `Tool · ${event.name}`);
+     entry.card.querySelector(".activity-title").textContent = `Tool · ${event.name} · complete`;
+     entry.body.textContent += `\n\nOutput:\n${formatTraceValue(event.output)}`;
++    scrollActivityToBottom(feed);
+     return;
+   }
+   if (event.type === "tool_error") {
+@@ -226,6 +248,7 @@
+     entry.card.classList.add("activity-error");
+     entry.card.querySelector(".activity-title").textContent = `Tool · ${event.name} · failed`;
+     entry.body.textContent += `\n\nError:\n${event.error}`;
++    scrollActivityToBottom(feed);
+     return;
+   }
+   if (event.type === "retry") {

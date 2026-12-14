@@ -1,0 +1,2 @@
+PASS: progress is separate and visible; trace details remain collapsed; live announcements are configured.
+PASS: HTML references matching refreshed JS/CSS asset versions.

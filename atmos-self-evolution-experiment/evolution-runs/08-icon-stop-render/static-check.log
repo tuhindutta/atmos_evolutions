@@ -1,0 +1,6 @@
+PASS: button has no text node or title tooltip
+PASS: static JS and CSS URLs have cache-busting version
+PASS: accessible stop-state labels remain
+PASS: runtime never writes text/title into stop button
+PASS: CSS generates icon and suppresses old text
+PASS: hidden button remains hidden

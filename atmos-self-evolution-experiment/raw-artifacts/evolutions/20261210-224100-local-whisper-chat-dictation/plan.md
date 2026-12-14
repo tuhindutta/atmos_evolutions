@@ -1,0 +1,8 @@
+# Plan
+
+1. **Prerequisites/dependencies:** Add `faster-whisper>=1.1,<2` to Atmos requirements. No install or model download during this run.
+2. **Components:** `atmos.py` adds the local transcription API; `web/app.js` records, uploads, and inserts transcription; `web/index.html` clarifies mic behavior/cache-busts static assets; `web/styles.css` adds transcription status styling if useful.
+3. **Implementation steps:** Keep upload handling bounded; validate non-empty content; store temporary files under controlled temp storage with safe extension; lazily construct CPU/int8 `base.en` model under a lock; offload inference to a worker thread; always delete temporary files. In the UI, record using MediaRecorder, toggle mic start/stop, upload completed recording, append recognized text to textarea, dispatch `input`, keep send explicit, and surface errors/status. Do not send automatically.
+4. **Focused validation:** `python -m py_compile atmos.py`; `node --check web/app.js`; mocked ASGI endpoint checks for successful transcript, empty payload, oversized payload, and temp-file cleanup; scoped diff review.
+5. **Compatibility/rollback/stop conditions:** Existing browser support requires MediaRecorder/getUserMedia; show actionable unsupported-browser state. Keep endpoint local and same-origin. Stop if integration requires external service or secret access. Roll back only these target changes if checks show unsafe or broken behavior; retain workflow artifacts.
+6. **Out of scope:** Changes to the separate ClearSpeak application, chat agent logic, credentials, deployment/external services, model downloads, and unrelated UI cleanup.

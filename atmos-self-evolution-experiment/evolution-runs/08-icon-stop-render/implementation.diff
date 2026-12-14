@@ -1,0 +1,87 @@
+--- baseline/web/app.js
++++ final/web/app.js
+@@ -384,12 +384,10 @@
+   messageInput.disabled = isBusy;
+   stopButton.hidden = !isBusy;
+   stopButton.disabled = stopping;
+-  stopButton.innerHTML = '<span aria-hidden="true">■</span>';
+   stopButton.setAttribute(
+     "aria-label",
+     stopping ? "Stopping current response" : "Stop current response",
+   );
+-  stopButton.title = stopping ? "Stopping current response" : "Stop current response";
+   clearThreadButton.disabled = isBusy && activeThread === activeRequestThread;
+ }
+ 
+@@ -397,7 +395,6 @@
+   if (!activeRequestId || stopButton.disabled) return;
+   stopButton.disabled = true;
+   stopButton.setAttribute("aria-label", "Stopping current response");
+-  stopButton.title = "Stopping current response";
+   try {
+     const result = await request(
+       `/api/chat/${encodeURIComponent(activeRequestId)}/cancel`,
+@@ -405,13 +402,10 @@
+     );
+     if (result.status === "finished" || result.status === "not_active") {
+       stopButton.setAttribute("aria-label", "Finishing current response");
+-      stopButton.title = "Finishing current response";
+     }
+   } catch (error) {
+     stopButton.disabled = false;
+-    stopButton.innerHTML = '<span aria-hidden="true">■</span>';
+     stopButton.setAttribute("aria-label", "Stop current response");
+-    stopButton.title = "Stop current response";
+     inputHint.textContent = `Could not stop the response: ${error.message}`;
+   }
+ });
+--- baseline/web/index.html
++++ final/web/index.html
+@@ -5,7 +5,7 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+     <meta name="theme-color" content="#10131b">
+     <title>Atmos Agent</title>
+-    <link rel="stylesheet" href="/static/styles.css">
++    <link rel="stylesheet" href="/static/styles.css?v=20261209-icon-stop">
+   </head>
+   <body>
+     <div class="app-shell">
+@@ -83,9 +83,7 @@
+                     <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-4 0h8"></path>
+                   </svg>
+                 </button>
+-                <button id="stop-button" class="stop-button" type="button" aria-label="Stop current response" title="Stop current response" hidden>
+-                  <span aria-hidden="true">■</span>
+-                </button>
++                <button id="stop-button" class="stop-button" type="button" aria-label="Stop current response" hidden></button>
+                 <button id="send-button" class="send-button" type="submit" aria-label="Send message">
+                   <svg viewBox="0 0 24 24" aria-hidden="true">
+                     <path d="M5 12h13M12 5l7 7-7 7"></path>
+@@ -119,6 +117,6 @@
+       <p id="memory-status" class="memory-status" aria-live="polite"></p>
+       <div id="memory-list" class="memory-list"></div>
+     </dialog>
+-    <script src="/static/app.js" defer></script>
++    <script src="/static/app.js?v=20261209-icon-stop" defer></script>
+   </body>
+ </html>
+--- baseline/web/styles.css
++++ final/web/styles.css
+@@ -746,10 +746,16 @@
+   background: #3b202a;
+   color: #ffabb5;
+   cursor: pointer;
+-  font-size: 13px;
++  font-size: 0;
+   transition: background .15s, border-color .15s, opacity .15s;
+ }
+ 
++.stop-button::before {
++  content: "■";
++  font-size: 13px;
++  line-height: 1;
++}
++
+ .stop-button:hover:not(:disabled) {
+   border-color: #cf6675;
+   background: #512732;

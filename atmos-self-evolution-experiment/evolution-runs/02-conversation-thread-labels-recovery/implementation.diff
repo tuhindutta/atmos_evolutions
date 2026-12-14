@@ -1,0 +1,5 @@
+No implementation diff is available for Conversation thread-labels recovery.
+
+No application source changes were made by this recovery. The run’s result.diff explicitly says the title implementation was already present in pre-run worktree changes.
+
+See the original records in `raw-artifacts/evolutions.zip`. Any pre-existing diff is separately labeled and must not be treated as a run-owned change.

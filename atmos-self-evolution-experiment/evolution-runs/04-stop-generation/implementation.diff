@@ -1,0 +1,5 @@
+No implementation diff is available for Stop generation.
+
+No changes are demonstrably attributable to this run. The 23,788-byte preexisting.diff (277 insertions, 116 deletions) covers atmos.py, web/app.js, web/index.html, and web/styles.css, but the run explicitly labels it pre-existing. It is included as pre-existing.diff, never as implementation.diff.
+
+See the original records in `raw-artifacts/evolutions.zip`. Any pre-existing diff is separately labeled and must not be treated as a run-owned change.

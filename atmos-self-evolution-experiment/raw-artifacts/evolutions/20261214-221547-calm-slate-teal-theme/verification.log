@@ -1,0 +1,12 @@
+PASS node --check web/app.js
+PASS git diff --check
+PASS: stylesheet braces are balanced
+PASS: shared accent tokens use muted sea-glass teal
+PASS: base and raised surfaces use the slate palette
+PASS: success and error status colors remain distinct
+PASS: no prominent violet/purple hues remain ([])
+PASS: pre-existing activity scroller rule is unchanged
+PASS: activity scrolling remains confined to its bounded list
+PASS: browser theme color matches the stylesheet background
+PASS: stylesheet URL cache key is refreshed
+PASS: white foreground on brand/action gradient stops meets 4.5:1 contrast

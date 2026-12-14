@@ -1,0 +1,8 @@
+# Architecture orientation
+
+- Atmos is a local FastAPI application (`atmos.py`) serving a static chat UI from `web/` and handling chat through `/api/chat`. The server already imports `asyncio`, `tempfile`/`Path` are not yet used for uploads, and `Request`/`HTTPException` are available.
+- `web/index.html` contains the existing microphone button inside `#chat-form`, adjacent to the editable `#message-input`. `web/app.js` currently uses the browser Web Speech API, which may rely on network speech services and is not supported in all browsers. The chat form's Enter path calls `requestSubmit()` and the normal submit handler invokes the agent.
+- `web/styles.css` already has microphone listening and disabled states that can be reused; status text is exposed in `#input-hint`.
+- ClearSpeak (`/home/tkdutta/Desktop/english-voice-to-text`) is a separate Flask app. Its backend uses `faster-whisper` with `base.en`, CPU/int8, VAD, a lock-protected lazy singleton, and a temporary audio file. Its package is installed only in that app's `.venv`, not Atmos's environment. Its README documents the first-use model download.
+- Atmos has no discovered test suite or project-specific `AGENTS.md`. Its declared dependencies are in `requirements.txt`; `python-multipart` is present in the current Atmos environment, but the new endpoint will accept bounded raw audio bytes, avoiding multipart parsing requirements.
+- Unknown: actual browser microphone capture and model performance cannot be tested here without a browser/microphone and an installed/cached Whisper model. Verification will mock the model and avoid network access.

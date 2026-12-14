@@ -1,0 +1,4 @@
+PASS: activity-card insertion does not scroll the outer conversation
+PASS: progress updates retain their existing conversation auto-scroll
+PASS: activity list retains its capped, contained vertical scroll region
+PASS: stylesheet and app.js cache-busting keys were refreshed

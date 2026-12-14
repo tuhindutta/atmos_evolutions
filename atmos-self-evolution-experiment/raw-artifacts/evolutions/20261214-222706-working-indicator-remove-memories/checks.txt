@@ -1,0 +1,6 @@
+$ node --check web/app.js
+PASS
+$ GIT_PAGER=cat git --no-pager diff --check
+PASS
+$ focused HTML/JS/CSS assertions
+PASS: removed trigger, indicator hidden/accessible/lifecycle-wired, visible spinner/reduced-motion, cache keys, and prior layout width preserved

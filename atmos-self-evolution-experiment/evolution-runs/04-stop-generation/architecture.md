@@ -1,0 +1,8 @@
+# Architecture reference
+
+- `atmos.py` owns the FastAPI application and lifespan, `AgentRuntime`, request models, `stream_agent_events()` (an async generator over the LangChain agent events), and `POST /api/chat` SSE endpoint. Chat requests share `runtime.request_lock`; completed turns and event traces are written through `SQLiteMemory.save_turn()`.
+- The partial worktree implementation adds `ChatJob` records to `runtime.chat_jobs`, request IDs, an asyncio worker task feeding an SSE queue, and `POST /api/chat/{request_id}/cancel`. Cancellation must propagate through the event generator, release the request lock/context variable, avoid writing a completed turn, and evict the job.
+- `web/index.html` and `web/styles.css` define the composer controls. `web/app.js` submits chat via `streamChat()`, consumes SSE frames, and owns the current thread/request state. The Stop control must target the current request and ignore stale events after navigation.
+- `README.md` documents the API contract; currently it describes only ordinary chat submission and has no cancel endpoint documentation.
+- Existing changes before this run: `atmos.py`, `web/app.js`, `web/index.html`, `web/styles.css` are modified and already contain a partial stop implementation; a generated `.master_agent_...py` file is untracked. These are preserved and excluded from this run's implementation diff. No `AGENTS.md`, test suite, or project test configuration was found.
+- Baseline evidence: Python source compilation and `node --check web/app.js` both passed against the pre-run worktree state. No test harness was found. Unknown: whether cancellation actually halts a provider/tool operation; this is validated as far as async cancellation semantics allow without external API credentials.
