@@ -8,6 +8,8 @@ The runs document work around conversation titles and chat cancellation, Stop-co
 
 The available records do not establish autonomous authorship of every feature, full acceptance of every plan, or production readiness. Verification claims refer only to the checks described in each run. Browser checks were often not run, and the original materials do not include a complete Atmos source checkout, final source tree, or Git history.
 
+[GitHub](https://github.com/tuhindutta/atmos_evolutions)
+
 ## Start here
 
 - [Experiment overview and run index](atmos-self-evolution-experiment/README.md)
